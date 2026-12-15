@@ -1,150 +1,231 @@
-RELAY
+# RELAY
 
-Agents change. Expectations shouldn’t.
+### Agents change. Expectations shouldn't.
+
+![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)
+![Language](https://img.shields.io/badge/Language-TypeScript-3178C6)
+![Architecture](https://img.shields.io/badge/Architecture-Browser--Native-555555)
+![Status](https://img.shields.io/badge/Status-In_Development-orange)
+![Specification](https://img.shields.io/badge/Agentic_Web-MVP_0.3-blue)
 
 RELAY is a lightweight, browser-native behavioral contract tester for the Open Agentic Web.
 
 It transforms observable agent executions into portable, deterministic, independently evaluable behavioral contracts.
 
-The Problem
+> Maximum utility. Minimum machinery.
+
+---
+
+## Overview
 
 An agent network can remain structurally valid while its behavior changes significantly.
 
 Changing a language model, updating instructions, modifying a tool, or upgrading a runtime can introduce unexpected behavior without producing conventional software errors.
 
-Successful execution does not necessarily imply correct behavior.
+**Successful execution does not necessarily imply correct behavior.**
 
-RELAY addresses this distinction.
+RELAY addresses this distinction by establishing explicit, machine-checkable expectations against observable agent behavior.
 
-The Solution
+## Workflow
 
-RELAY provides a minimal, portable workflow for establishing and testing explicit expectations about agent behavior.
+```mermaid
+flowchart LR
+    A[Import] --> B[Execute]
+    B --> C[Observe]
+    C --> D[Assert]
+    D --> E[Compare]
+    E --> F[Export]
+    F -.-> A
+```
 
-Import → Execute → Observe → Assert → Compare → Export
+| Operation | Responsibility |
+| :--- | :--- |
+| **Import** | Load compatible agent networks and behavioral contracts. |
+| **Execute** | Run networks using the official Open Agentic Web runtime. |
+| **Observe** | Capture and normalize supported execution events. |
+| **Assert** | Establish deterministic behavioral expectations. |
+| **Compare** | Detect behavioral regressions across executions. |
+| **Export** | Preserve portable contracts and sanitized evidence. |
 
-* Import: Load compatible agent networks and existing behavioral contracts.
-* Execute: Run agent networks using the official Open Agentic Web runtime.
-* Observe: Capture and normalize supported execution events.
-* Assert: Establish deterministic, machine-checkable behavioral expectations.
-* Compare: Detect behavioral regressions across executions.
-* Export: Preserve portable contracts and sanitized evidence for independent evaluation.
-
-RELAY evaluates observable behavior rather than relying on an agent’s interpretation of its own performance.
-
-Design Philosophy
-
-Maximum utility. Minimum machinery.
-
-RELAY is designed around a deliberately constrained set of engineering principles:
-
-* Browser-native execution.
-* Deterministic evaluation.
-* Portable, open data formats.
-* Model-provider independence within supported runtimes.
-* Explicit uncertainty handling.
-* Privacy-conscious evidence collection.
-* Minimal dependencies.
-* No mandatory accounts.
-* No centralized application backend.
-* No proprietary protocols.
-* No unnecessary infrastructure.
-
-The objective is not to build another agent ecosystem, but to provide a useful testing instrument for the existing one.
-
-Behavioral Contracts
+## Behavioral Contracts
 
 A behavioral contract defines explicit expectations against observable execution events.
 
 Examples include:
 
-* A particular agent must be invoked.
-* A specified tool must not be invoked.
-* An operation must occur before another operation.
-* An execution must remain within a defined invocation limit.
-* A prohibited action must not be attempted.
+- A particular agent must be invoked.
+- A specified tool must not be invoked.
+- An operation must precede another operation.
+- An execution must remain within a defined invocation limit.
+- A prohibited action must not be attempted.
 
 Each supported assertion produces one of three outcomes:
 
-Result	Meaning
-PASS	Available evidence satisfies the assertion.
-FAIL	Available evidence contradicts the assertion.
-UNKNOWN	Available evidence is insufficient to establish an outcome.
+| Result | Meaning |
+| :--- | :--- |
+| `PASS` | Available evidence satisfies the assertion. |
+| `FAIL` | Available evidence contradicts the assertion. |
+| `UNKNOWN` | Available evidence is insufficient to establish an outcome. |
 
 Incomplete observation must never be mistaken for evidence of compliance.
 
 Identical contracts evaluated against identical evidence must produce identical results.
 
-Architecture
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Open Agentic Web Network]
+    B[Official Browser Runtime]
+    C[Structured Execution Events]
+    D[RELAY Normalization Layer]
+    E[Deterministic Contract Evaluator]
+    F[Behavioral Comparison]
+    G[Portable Contract and Evidence]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+```
 
 RELAY is designed as a thin behavioral testing layer over the official Open Agentic Web runtime.
 
-The intended architecture consists of:
+The evaluation core remains independent of language model inference, runtime implementation details, and presentation logic.
 
-1. Network ingress.
-2. Reference runtime integration.
-3. Execution event normalization.
-4. Deterministic assertion evaluation.
-5. Behavioral comparison.
-6. Portable contract and evidence export.
+## Design Principles
 
-The evaluation core remains independent of language model inference and presentation logic.
+- **Minimalism:** Every component must justify its existence.
+- **Determinism:** Identical contracts and evidence must produce identical evaluations.
+- **Portability:** Contracts and evidence must remain independently usable.
+- **Interoperability:** Adopt established specifications rather than introduce proprietary protocols.
+- **Transparency:** Distinguish observed facts from inferred conclusions.
+- **Privacy:** Minimize the collection and export of sensitive information.
+- **Independence:** No mandatory centralized application service.
+- **Reproducibility:** Results must be independently inspectable and repeatable within their declared scope.
+- **Efficiency:** Reuse existing infrastructure rather than unnecessarily duplicate it.
+- **Accessibility:** Provide a straightforward interface without requiring specialized tooling.
 
-Technology
+## Technology Stack
 
-* TypeScript
-* Vite
-* Native HTML, CSS, and browser APIs
-* Official Open Agentic Web runtime
-* JSON-based behavioral contracts
-* Static HTTPS deployment
+| Component | Technology |
+| :--- | :--- |
+| Language | TypeScript |
+| Build system | Vite |
+| Interface | Native HTML and CSS |
+| Execution | Official Open Agentic Web runtime |
+| Evaluation | Deterministic TypeScript |
+| Data interchange | JSON |
+| Cryptography | Web Crypto API |
+| Deployment | Static HTTPS |
+| License | Apache 2.0 |
 
-Rust, additional frameworks, external databases, and server infrastructure are intentionally excluded from the initial implementation unless an independently demonstrated requirement makes them necessary.
+## Engineering Constraints
 
-Scope and Limitations
+The initial release deliberately excludes:
 
-RELAY is not a general-purpose agent framework, model evaluator, security firewall, or formal verification system.
+- Mandatory user accounts.
+- Centralized databases.
+- Proprietary communication protocols.
+- Custom language models.
+- Mandatory application servers.
+- Unnecessary UI frameworks.
+- External application telemetry.
+- General-purpose agent orchestration.
+- Automatic replay of external side effects.
 
-It evaluates explicitly defined expectations against available execution evidence. It does not establish universal agent correctness, comprehensive security, or the absence of unobserved behavior.
+Additional infrastructure must be justified by a demonstrated technical requirement.
 
-Recorded evidence can be independently re-evaluated without repeating external operations. Live executions may remain nondeterministic.
+## Scope and Limitations
 
-Competition
+RELAY is not a general-purpose agent framework, security firewall, model evaluator, or formal verification system.
 
-RELAY is being developed as an independent submission to the Cognizant Open Agentic Web Challenge.
+It evaluates explicitly defined expectations against available execution evidence.
 
-* Official competition
-* Competition rules
-* Open Agentic Web repository
-* Worldwide Agentic Web MVP specification
-* Official development resources
+It does not establish:
 
-RELAY is independently developed and is not officially affiliated with or endorsed by the competition organizers.
+- Universal agent correctness.
+- Comprehensive system security.
+- The absence of unobserved behavior.
+- The success of external transactions without supporting evidence.
+- Deterministic behavior from probabilistic language models.
 
-Development Status
+Recorded evidence can be independently re-evaluated without repeating external operations.
 
-Active development — December 2026.
+Live agent executions may remain nondeterministic.
 
-The product scope and architectural direction have been established. Implementation, interoperability testing, adversarial verification, documentation, and public deployment are in progress.
+## Development Status
+
+> [!NOTE]
+> RELAY is currently under active development. Architectural descriptions and intended capabilities in this document should not be interpreted as claims of completed implementation or verified compliance.
+
+### Roadmap
+
+- [ ] Establish repository foundations.
+- [ ] Implement deterministic contract evaluation.
+- [ ] Integrate the official browser runtime.
+- [ ] Implement execution event normalization.
+- [ ] Implement network and contract ingress.
+- [ ] Implement behavioral regression detection.
+- [ ] Implement portable evidence export.
+- [ ] Implement offline evidence evaluation.
+- [ ] Establish cross-origin interoperability.
+- [ ] Complete adversarial testing.
+- [ ] Verify applicable specification conformance.
+- [ ] Publish reproducible verification evidence.
+- [ ] Deploy public application.
+- [ ] Complete competition submission.
 
 Capabilities will be considered implemented only when supported by reproducible verification evidence.
 
-Author
+## Open Agentic Web Challenge
 
-Daniel P. Madden
+RELAY is being developed as an independent submission to the Cognizant Open Agentic Web Challenge.
+
+| Detail | Information |
+| :--- | :--- |
+| Competition | Open Agentic Web Challenge |
+| Sponsor | Cognizant |
+| Target specification | Worldwide Agentic Web MVP Profile 0.3 |
+| Submission deadline | January 11, 2027 |
+| Development model | Open source |
+| Submission status | In development |
+
+### Official Resources
+
+- [Competition Overview](https://cognizant-agenticweb.devpost.com/)
+- [Official Competition Rules](https://cognizant-agenticweb.devpost.com/rules)
+- [Worldwide Agentic Web](https://worldwideagenticweb.org/)
+- [Official Agentic Web Repository](https://github.com/cognizant-ai-labs/agentic-web)
+- [MVP Technical Specification](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md)
+- [Official Development Skill](https://github.com/cognizant-ai-labs/agentic-web/tree/main/skills/agentify-website)
+- [Community Implementations](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/agentic_websites.md)
+
+RELAY is independently developed and is not officially affiliated with or endorsed by the competition organizers.
+
+## Author
+
+**Daniel P. Madden**
 
 Independent research and development.
 
-* Website
-* GitHub
+[![Website](https://img.shields.io/badge/Website-danielpmadden.com-black)](https://danielpmadden.com/)
+[![GitHub](https://img.shields.io/badge/GitHub-daniel--madden-181717?logo=github)](https://github.com/daniel-madden)
 
-License
+## License
 
-Licensed under the Apache License, Version 2.0.
+Copyright © 2026 Daniel P. Madden.
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Third-party components remain subject to their respective licenses.
 
-⸻
+---
 
-The agent may be probabilistic. The evaluation need not be.
+**The interface is disposable. The behavioral contract is portable.**
 
-RELAY — Agents change. Expectations shouldn’t.
+**The agent may be probabilistic. The evaluation need not be.**
+
+**RELAY — Agents change. Expectations shouldn't.**
